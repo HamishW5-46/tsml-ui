@@ -201,7 +201,7 @@ describe('calendar end dates', () => {
         'UTC'
       );
       const meeting = meetings['test-meeting'];
-      expect(meeting.start?.zoneName).toBe('UTC');
+      expect(meeting.start?.zoneName).toBe(timezone);
 
       formatIcs(meeting);
 
