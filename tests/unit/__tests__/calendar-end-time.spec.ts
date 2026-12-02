@@ -1,4 +1,4 @@
-import { DateTime } from 'luxon';
+import { DateTime, Settings } from 'luxon';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { formatGoogleUrl } from '../../../src/helpers/format-google-url';
@@ -8,14 +8,20 @@ import { defaults } from '../../../src/hooks';
 
 const timezone = 'America/New_York';
 const createObjectURL = window.URL.createObjectURL;
+const originalZone = Settings.defaultZone;
 
 describe('calendar end dates', () => {
   beforeEach(() => {
+    Settings.defaultZone = 'UTC';
+
     window.URL.createObjectURL = vi.fn(() => 'blob:test-calendar');
+
     vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
   });
 
   afterEach(() => {
+    Settings.defaultZone = originalZone;
+
     vi.restoreAllMocks();
     window.URL.createObjectURL = createObjectURL;
   });

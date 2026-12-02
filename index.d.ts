@@ -34,6 +34,7 @@ interface TSMLReactConfig {
   group_id_link_pattern?: string;
   in_person_types: string[];
   language: Lang;
+  locale?: string;
   map: {
     markers: {
       geocode: MapMarker;
