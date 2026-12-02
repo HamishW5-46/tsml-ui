@@ -43,7 +43,7 @@ export const en: Translation = {
   in_progress_single: '1 meeting in progress',
   in_progress_multiple: '%count% meetings in progress',
   km: 'km',
-  local_time: 'Local Time',
+  local_time: 'Venue / Host Time',
   location: 'Location',
   location_group: 'Location / Group',
   match_single: '1 result',
@@ -101,5 +101,5 @@ export const en: Translation = {
     map: 'Map',
   },
   weekday_any: 'Any Day',
-  your_time: 'Your Time',
+  your_time: 'Your Time (Browser Timezone)',
 };

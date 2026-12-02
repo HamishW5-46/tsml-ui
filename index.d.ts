@@ -35,6 +35,7 @@ interface TSMLReactConfig {
   in_person_types: string[];
   language: Lang;
   locationiq_api_key: string;
+  locale?: string;
   map: {
     markers: {
       geocode: MapMarker;
