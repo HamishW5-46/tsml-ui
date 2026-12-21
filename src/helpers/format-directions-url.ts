@@ -2,32 +2,59 @@ import { iOS } from './user-agent';
 
 import type { Meeting } from '../types';
 
-// create a link for directions
+export type DirectionsProvider = 'apple' | 'google' | 'waze';
+
 export function formatDirectionsUrl(
-  { formatted_address, latitude, longitude, location }: Meeting,
-  useLocationName?: boolean
+  { formatted_address, latitude, longitude, location }: DirectionsDestination,
+  useLocationName?: boolean,
+  provider: DirectionsProvider = iOS() ? 'apple' : 'google'
 ) {
-  // prefer venue name + address so map apps label the destination instead of reverse-geocoding bare coordinates
   const namedDestination = useLocationName
     ? [location, formatted_address].filter(Boolean).join(', ')
     : undefined;
+
   const hasCoordinates = latitude !== undefined && longitude !== undefined;
 
-  if (iOS()) {
-    // iOS devices use Apple - https://developer.apple.com/library/archive/featuredarticles/iPhoneURLScheme_Reference/MapLinks/MapLinks.html
-    const params: { daddr: string; q?: string } = namedDestination
-      ? { daddr: namedDestination }
-      : hasCoordinates
-        ? { daddr: [latitude, longitude].join(), q: formatted_address }
-        : { daddr: formatted_address };
-    return `http://maps.apple.com/?${new URLSearchParams(params)}`;
-  }
+  const coordinates = hasCoordinates ? [latitude, longitude].join() : undefined;
 
-  // other platforms use Google - https://developers.google.com/maps/documentation/urls/get-started#directions-action
-  return `https://www.google.com/maps/dir/?${new URLSearchParams({
-    api: '1',
-    destination:
-      namedDestination ||
-      (hasCoordinates ? [latitude, longitude].join() : formatted_address),
-  })}`;
+  const destination = namedDestination || coordinates || formatted_address;
+
+  switch (provider) {
+    case 'apple': {
+      const params = new URLSearchParams({
+        daddr: destination,
+      });
+
+      if (!namedDestination && hasCoordinates && formatted_address) {
+        params.set('q', formatted_address);
+      }
+
+      return `https://maps.apple.com/?${params}`;
+    }
+
+    case 'waze': {
+      const params = new URLSearchParams({
+        navigate: 'yes',
+      });
+
+      if (!namedDestination && coordinates) {
+        params.set('ll', coordinates);
+      } else {
+        params.set('q', destination);
+      }
+
+      return `https://waze.com/ul?${params}`;
+    }
+
+    case 'google':
+      return `https://www.google.com/maps/dir/?${new URLSearchParams({
+        api: '1',
+        destination,
+      })}`;
+  }
 }
+
+export type DirectionsDestination = Pick<
+  Meeting,
+  'formatted_address' | 'latitude' | 'longitude' | 'location'
+>;
