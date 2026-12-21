@@ -35,6 +35,19 @@ describe('formatUrl', () => {
         },
         defaults
       )
-    ).toStrictEqual('/foo?search=bar&mode=location&view=map');
+    ).toStrictEqual('/foo/?search=bar&mode=location&view=map');
   });
+});
+
+it('does not mutate the input object', () => {
+  const input = {
+    meeting: 'foo',
+    search: 'bar',
+  };
+
+  const original = { ...input };
+
+  formatUrl(input, defaults);
+
+  expect(input).toEqual(original);
 });
