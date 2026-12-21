@@ -100,22 +100,30 @@ test.describe('responsive timezone column', () => {
         });
         const timezone = row.locator('.tsml-timezone');
         await expect(timezone).toHaveText('AEDT');
-        const time = await row.locator('time span').first().boundingBox();
-        const zone = await timezone.boundingBox();
-        const weekday = await row.locator('time span').last().boundingBox();
-        const name = await row.locator('td.tsml-name a').boundingBox();
-        if (width < 768) {
-          expect(zone!.y).toBeGreaterThanOrEqual(time!.y + time!.height - 1);
-          expect(weekday!.y).toBeGreaterThanOrEqual(zone!.y + zone!.height - 1);
-        } else {
-          expect(Math.abs(zone!.y - time!.y)).toBeLessThan(1);
-          expect(Math.abs(weekday!.y - time!.y)).toBeLessThan(1);
-          expect(zone!.x).toBeGreaterThanOrEqual(time!.x + time!.width);
-          expect(weekday!.x).toBeGreaterThanOrEqual(zone!.x + zone!.width);
-          expect(weekday!.x + weekday!.width).toBeLessThanOrEqual(name!.x);
-        }
-        expect(zone!.x + zone!.width).toBeLessThanOrEqual(name!.x);
-        expect(time!.x + time!.width).toBeLessThanOrEqual(name!.x);
+        await expect(async () => {
+          const time = await row.locator('time span').first().boundingBox();
+          const zone = await timezone.boundingBox();
+          const weekday = await row.locator('time span').last().boundingBox();
+          const name = await row.locator('td.tsml-name a').boundingBox();
+
+          if (!time || !zone || !weekday || !name) {
+            throw new Error('Meeting row layout is not ready');
+          }
+
+          if (width < 768) {
+            expect(zone.y).toBeGreaterThanOrEqual(time.y + time.height - 1);
+            expect(weekday.y).toBeGreaterThanOrEqual(zone.y + zone.height - 1);
+          } else {
+            expect(Math.abs(zone.y - time.y)).toBeLessThan(1);
+            expect(Math.abs(weekday.y - time.y)).toBeLessThan(1);
+            expect(zone.x).toBeGreaterThanOrEqual(time.x + time.width);
+            expect(weekday.x).toBeGreaterThanOrEqual(zone.x + zone.width);
+            expect(weekday.x + weekday.width).toBeLessThanOrEqual(name.x);
+          }
+
+          expect(zone.x + zone.width).toBeLessThanOrEqual(name.x);
+          expect(time.x + time.width).toBeLessThanOrEqual(name.x);
+        }).toPass({ timeout: 5000 });
         if (width === 390)
           await page.screenshot({
             path: test.info().outputPath('meeting-finder-mobile.png'),
