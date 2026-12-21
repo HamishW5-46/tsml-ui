@@ -33,6 +33,7 @@ export const defaults: TSMLReactConfig = {
     'zoho.com': 'Zoho',
     'zoom.us': 'Zoom',
   },
+  custom_links: [],
   defaults: {
     distance: undefined,
     meeting: undefined,
