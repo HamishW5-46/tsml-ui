@@ -13,6 +13,10 @@ interface TSMLReactConfig {
   calendar_enabled: boolean;
   columns: string[];
   conference_providers: Record<string, string>;
+  custom_links?: Array<{
+    label: string;
+    url: string;
+  }>;
   defaults: {
     distance?: number;
     meeting?: string;
