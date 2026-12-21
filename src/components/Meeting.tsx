@@ -5,7 +5,6 @@ import { DateTime, Info, Settings } from 'luxon';
 import { Link as RouterLink } from 'react-router-dom';
 
 import {
-  formatDirectionsUrl,
   formatFeedbackEmail,
   formatUrl,
   formatString as i18n,
@@ -23,6 +22,7 @@ import {
 
 import Button from './Button';
 import CalendarButton from './CalendarButton';
+import DirectionsButton from './DirectionsButton';
 import Icon, { icons } from './Icon';
 import Link from './Link';
 import Map from './Map';
@@ -152,14 +152,6 @@ export default function Meeting() {
 
     return `${startLabel} ${formatTimezone(start, utcOffset)}`;
   };
-
-  // directions URL link
-  const directionsUrl = meeting.isInPerson
-    ? formatDirectionsUrl(
-        meeting,
-        settings.use_location_name_and_address_for_directions
-      )
-    : undefined;
 
   // set page title
   if (meeting.name) {
@@ -310,13 +302,8 @@ export default function Meeting() {
       </div>
       <div css={meetingColumnsCss}>
         <div>
-          {directionsUrl && (
-            <Button
-              href={directionsUrl}
-              icon="geo"
-              text={strings.get_directions}
-              type="in-person"
-            />
+          {meeting.isInPerson && (
+            <DirectionsButton key={meeting.slug} meeting={meeting} />
           )}
           <div>
             <div>

@@ -4,7 +4,6 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { MapContainer, Marker, Popup, TileLayer, useMap } from 'react-leaflet';
 
-import { formatDirectionsUrl } from '../helpers';
 import {
   useData,
   useError,
@@ -15,7 +14,7 @@ import {
 } from '../hooks';
 import { mapCss, mapPopupMeetingsCss } from '../styles';
 import type { MapLocation } from '../types';
-import Button from './Button';
+import DirectionsButton from './DirectionsButton';
 import Link from './Link';
 
 export default function Map() {
@@ -54,10 +53,6 @@ export default function Map() {
         // create a new pin
         if (!locations[coords]) {
           locations[coords] = {
-            directions_url: formatDirectionsUrl(
-              meeting,
-              settings.use_location_name_and_address_for_directions
-            ),
             formatted_address: meeting.formatted_address,
             key: coords,
             latitude: meeting.latitude,
@@ -116,7 +111,7 @@ export default function Map() {
 const Markers = ({ locations }: { locations: MapLocation[] }) => {
   const map = useMap();
   const { meeting } = useFilter();
-  const { settings, strings } = useSettings();
+  const { settings } = useSettings();
   const markerRef = useRef<L.Marker>(null);
   const markerIcon = mapMarkerIcon(settings.map.markers.location);
 
@@ -162,14 +157,14 @@ const Markers = ({ locations }: { locations: MapLocation[] }) => {
               ))}
           </div>
         )}
-        {location.directions_url && (
-          <Button
-            href={location.directions_url}
-            icon="geo"
-            text={strings.get_directions}
-            type="in-person"
-          />
-        )}
+        <DirectionsButton
+          meeting={{
+            formatted_address: location.formatted_address,
+            latitude: location.latitude,
+            longitude: location.longitude,
+            location: location.name,
+          }}
+        />
       </Popup>
     </Marker>
   ));
