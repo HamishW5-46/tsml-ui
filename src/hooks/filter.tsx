@@ -57,6 +57,10 @@ export const FilterProvider = ({ children }: PropsWithChildren) => {
     });
 
     const matchGroups: string[][] = [];
+    // Hide inactive meetings unless explicitly requested
+    if (!input.type.includes('inactive')) {
+      matchGroups.push(slugs.filter(slug => meetings[slug].isActive));
+    }
     const now = DateTime.now();
     const now_offset = now.plus({ minute: settings.now_offset });
     const timeDiff: { [index: string]: number } = {};
