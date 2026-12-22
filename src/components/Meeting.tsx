@@ -13,6 +13,7 @@ import {
   buttonHelpCss,
   groupIdCss,
   meetingBackCss,
+  meetingBrowserTimeCss,
   meetingColumnsCss,
   meetingCss,
   meetingOnlineCss,
@@ -152,6 +153,14 @@ export default function Meeting() {
 
     return `${startLabel} ${formatTimezone(start, utcOffset)}`;
   };
+
+  const browserStart = meeting.start?.setZone(Settings.defaultZone);
+  const browserEnd = meeting.end?.setZone(Settings.defaultZone);
+
+  const showBrowserTime =
+    !!browserStart &&
+    (browserStart.offset !== meeting.start?.offset ||
+      browserEnd?.offset !== meeting.end?.offset);
 
   // set page title
   if (meeting.name) {
@@ -300,6 +309,18 @@ export default function Meeting() {
           {strings.back_to_meetings}
         </RouterLink>
       </div>
+      {showBrowserTime && (
+        <aside
+          css={meetingBrowserTimeCss}
+          className="tsml-browser-time"
+          aria-label={strings.your_time}
+        >
+          <dl>
+            <dt>{strings.your_time}</dt>
+            <dd>{formatTime(browserStart, browserEnd, true)}</dd>
+          </dl>
+        </aside>
+      )}
       <div css={meetingColumnsCss}>
         <div>
           {meeting.isInPerson && (
@@ -312,14 +333,6 @@ export default function Meeting() {
                 <dl>
                   <dt>{strings.local_time}</dt>
                   <dd>{formatTime(meeting.start, meeting.end)}</dd>
-                  <dt>{strings.your_time}</dt>
-                  <dd>
-                    {formatTime(
-                      meeting.start.setZone(Settings.defaultZone),
-                      meeting.end?.setZone(Settings.defaultZone),
-                      true
-                    )}
-                  </dd>
                 </dl>
               )}
               {capabilities.type && meeting.types && (

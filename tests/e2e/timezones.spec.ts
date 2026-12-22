@@ -133,40 +133,55 @@ test.describe('responsive timezone column', () => {
     );
   }
 });
+for (const timezoneId of ['Australia/Sydney', 'Australia/Melbourne']) {
+  test.describe(`matching offsets in ${timezoneId}`, () => {
+    test.use({ timezoneId });
 
-test.describe('matching browser and host timezones', () => {
-  test.use({ timezoneId: 'Australia/Sydney' });
-  test('still displays both labelled times and the UTC browser offset', async ({
-    page,
-  }) => {
-    await page.clock.setFixedTime(new Date('2026-12-03T00:00:00Z'));
-    await page.route('http://tsml.e2e.test/**', route =>
-      route.fulfill({
-        json: [
-          {
-            slug: 'thursday',
-            name: 'Thursday Meeting',
-            day: 4,
-            time: '10:00',
-            timezone: 'Australia/Sydney',
-            formatted_address: 'Online',
-            conference_url: 'https://zoom.us/j/123',
-          },
-        ],
-      })
-    );
-    await page.goto('/tests/e2e/fixture.html');
-    await page
-      .getByRole('cell', { name: 'Thursday Meeting', exact: true })
-      .click();
-    await expect(
-      page.getByText('Venue / Host Time', { exact: true })
-    ).toBeVisible();
-    await expect(
-      page.getByText('Your Time (Browser Timezone)', { exact: true })
-    ).toBeVisible();
-    await expect(
-      page.locator('dd').filter({ hasText: 'UTC+11:00' })
-    ).toContainText('10:00 am');
+    test('hides redundant browser time when offsets match', async ({
+      page,
+    }) => {
+      await page.clock.setFixedTime(new Date('2026-12-03T00:00:00Z'));
+
+      await page.route('http://tsml.e2e.test/**', route =>
+        route.fulfill({
+          json: [
+            {
+              slug: 'thursday',
+              name: 'Thursday Meeting',
+              day: 4,
+              time: '10:00',
+              timezone: 'Australia/Sydney',
+              formatted_address: 'Online',
+              conference_url: 'https://zoom.us/j/123',
+            },
+          ],
+        })
+      );
+
+      await page.goto('/tests/e2e/fixture.html');
+
+      await page
+        .getByRole('cell', {
+          name: 'Thursday Meeting',
+          exact: true,
+        })
+        .click();
+
+      await expect(
+        page.getByText('Venue / Host Time', { exact: true })
+      ).toBeVisible();
+
+      await expect(
+        page.getByText('Your Time (Browser Timezone)', {
+          exact: true,
+        })
+      ).toHaveCount(0);
+
+      await expect(page.locator('.tsml-browser-time')).toHaveCount(0);
+
+      await expect(
+        page.locator('dd').filter({ hasText: '10:00 am' })
+      ).toContainText('AEDT');
+    });
   });
-});
+}
