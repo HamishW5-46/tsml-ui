@@ -41,7 +41,7 @@ for (const [context, address, conference] of [
       });
       await page.goto('/tests/e2e/fixture.html');
       const row = page.getByRole('row').filter({
-        has: page.getByRole('cell', { name: 'Sunday Meeting', exact: true }),
+        has: page.getByRole('link', { name: 'Sunday Meeting', exact: true }),
       });
       await expect(row.locator('time')).toContainText('9:00 am');
       await expect(row.locator('.tsml-timezone')).toHaveText('AEDT');
@@ -50,7 +50,7 @@ for (const [context, address, conference] of [
         'Australia/Sydney'
       );
       await page
-        .getByRole('cell', { name: 'Sunday Meeting', exact: true })
+        .getByRole('link', { name: 'Sunday Meeting', exact: true })
         .click();
       await expect(
         page.getByText('Your Time (Browser Timezone)', { exact: true })
@@ -64,7 +64,7 @@ for (const [context, address, conference] of [
       await expect(
         page.locator('dd').filter({ hasText: '6:00 am' })
       ).toContainText('UTC+08:00');
-      await expect(page.getByText(/04\/10\/2026/)).toBeVisible();
+      await expect(page.getByText(/0?4\/10\/2026/)).toBeVisible();
     }
   );
 }
@@ -93,7 +93,7 @@ test.describe('responsive timezone column', () => {
         );
         await page.goto('/tests/e2e/fixture.html');
         const row = page.getByRole('row').filter({
-          has: page.getByRole('cell', {
+          has: page.getByRole('link', {
             name: 'Canberra Daily Reflections and 12 Steps Thursday',
             exact: true,
           }),
@@ -161,7 +161,7 @@ for (const timezoneId of ['Australia/Sydney', 'Australia/Melbourne']) {
       await page.goto('/tests/e2e/fixture.html');
 
       await page
-        .getByRole('cell', {
+        .getByRole('link', {
           name: 'Thursday Meeting',
           exact: true,
         })

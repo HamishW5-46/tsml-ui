@@ -11,6 +11,8 @@ export const en: Translation = {
   contact_email: 'Email %contact%',
   contact_text: 'Text %contact%',
   contribute_with: 'Contribute with %service%',
+  countdown_in_progress: 'In progress',
+  countdown_starting_in: 'Starts in %duration%',
   days: {
     friday: 'Friday',
     monday: 'Monday',

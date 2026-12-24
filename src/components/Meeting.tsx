@@ -24,6 +24,7 @@ import {
 import Button from './Button';
 import CalendarButton from './CalendarButton';
 import DirectionsButton from './DirectionsButton';
+import MeetingCountdown from './MeetingCountdown';
 import Icon, { icons } from './Icon';
 import Link from './Link';
 import Map from './Map';
@@ -309,6 +310,9 @@ export default function Meeting() {
           {strings.back_to_meetings}
         </RouterLink>
       </div>
+
+      <MeetingCountdown meeting={meeting} />
+
       {showBrowserTime && (
         <aside
           css={meetingBrowserTimeCss}

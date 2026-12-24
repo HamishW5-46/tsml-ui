@@ -47,18 +47,19 @@ async function loadApp(page: Page) {
   await page.goto('/tests/e2e/fixture.html');
   // Wait until at least one meeting row is visible
   await expect(
-    page.getByRole('cell', { name: 'Monday Morning Group', exact: true })
+    page.getByRole('link', { name: 'Monday Morning Group', exact: true })
   ).toBeVisible({ timeout: 15000 });
 }
 
-const meetingCell = (page: Page, name: string) => page.getByRole('cell', { name, exact: true });
+const meetingLink = (page: Page, name: string) =>
+  page.getByRole('link', { name, exact: true });
 
 test.describe('meeting list', () => {
   test('renders all meetings from the API', async ({ page }) => {
     await loadApp(page);
-    await expect(meetingCell(page, 'Monday Morning Group')).toBeVisible();
-    await expect(meetingCell(page, 'Wednesday Evening Group')).toBeVisible();
-    await expect(meetingCell(page, 'Friday Online Group')).toBeVisible();
+    await expect(meetingLink(page, 'Monday Morning Group')).toBeVisible();
+    await expect(meetingLink(page, 'Wednesday Evening Group')).toBeVisible();
+    await expect(meetingLink(page, 'Friday Online Group')).toBeVisible();
   });
 
   test('search filters meetings by name', async ({ page }) => {
@@ -66,16 +67,16 @@ test.describe('meeting list', () => {
     await page.getByRole('searchbox').fill('wednesday');
     // Wait for exactly 1 name cell, confirms filter fully applied before checking negatives
     await expect(page.locator('td.tsml-name')).toHaveCount(1);
-    await expect(meetingCell(page, 'Wednesday Evening Group')).toBeVisible();
-    await expect(meetingCell(page, 'Monday Morning Group')).not.toBeVisible();
-    await expect(meetingCell(page, 'Friday Online Group')).not.toBeVisible();
+    await expect(meetingLink(page, 'Wednesday Evening Group')).toBeVisible();
+    await expect(meetingLink(page, 'Monday Morning Group')).not.toBeVisible();
+    await expect(meetingLink(page, 'Friday Online Group')).not.toBeVisible();
   });
 });
 
 test.describe('meeting detail', () => {
   test('clicking a meeting opens the detail view', async ({ page }) => {
     await loadApp(page);
-    await meetingCell(page, 'Monday Morning Group').click();
+    await meetingLink(page, 'Monday Morning Group').click();
     await expect(
       page.getByRole('link', { name: 'Back to Meetings' })
     ).toBeVisible();

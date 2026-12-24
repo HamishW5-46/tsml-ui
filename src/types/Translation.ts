@@ -9,6 +9,8 @@ export interface Translation {
   contact_email: string;
   contact_text: string;
   contribute_with: string;
+  countdown_in_progress?: string;
+  countdown_starting_in?: string;
   days: {
     friday: string;
     monday: string;

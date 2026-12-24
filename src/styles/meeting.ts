@@ -26,6 +26,22 @@ export const meetingBrowserTimeCss = css`
   }
 `;
 
+export const meetingCountdownCss = css`
+  background-color: color-mix(in srgb, var(--link) 8%, var(--background));
+  border: 1px solid ${color.medium};
+  border-inline-start: 4px solid var(--link);
+  border-radius: var(--border-radius);
+  color: var(--text);
+  margin-bottom: ${size.gutter}px;
+  padding: ${size.gutter}px;
+
+  p {
+    font-size: 1.125em;
+    font-weight: 600;
+    margin: 0;
+  }
+`;
+
 export const meetingBackCss = css`
   align-items: center;
   display: flex;

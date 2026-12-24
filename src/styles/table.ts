@@ -34,6 +34,23 @@ export const tableChicletCss = (
   padding: 4px 8px;
 `;
 
+export const tableCountdownCss = css`
+  background-color: color-mix(in srgb, var(--link) 8%, var(--background));
+  border: 1px solid color-mix(in srgb, var(--link) 35%, var(--background));
+  border-radius: var(--border-radius);
+  color: var(--text) !important;
+  display: block !important;
+  font-size: calc(var(--font-size) * 0.8) !important;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 4px 0 0 !important;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 3px 6px;
+  white-space: normal;
+  width: fit-content;
+`;
+
 export const tableCss = css`
   --time-column-width: 7.5em;
   border: 0 !important;

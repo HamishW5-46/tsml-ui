@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { useNavigate } from 'react-router-dom';
 
+import { DateTime } from 'luxon';
 import { formatTimezone } from '../helpers/format-timezone';
 import { formatUrl, formatString as i18n } from '../helpers';
 import {
@@ -15,10 +16,12 @@ import {
 import {
   tableChicletCss,
   tableChicletsCss,
+  tableCountdownCss,
   tableInProgressCss,
   tableWrapperCss,
 } from '../styles';
 import { Meeting } from '../types';
+import { getMeetingCountdownMessage } from './MeetingCountdown';
 
 import Icon, { icons } from './Icon';
 import Link from './Link';
@@ -44,6 +47,21 @@ export default function Table() {
   const [page, setPage] = useState(1);
   const [visibleSlugs, setVisibleSlugs] = useState<string[]>([]);
   const loaderRef = useRef<HTMLDivElement>(null);
+  const [now, setNow] = useState<DateTime>();
+
+  useEffect(() => {
+    const update = () => {
+      setNow(DateTime.now());
+    };
+
+    update();
+
+    const interval = window.setInterval(update, 30_000);
+
+    return () => {
+      window.clearInterval(interval);
+    };
+  }, []);
 
   // add rows to table as user scrolls
   useEffect(() => {
@@ -152,7 +170,20 @@ export default function Table() {
     } else if (key === 'location_group') {
       return meeting.isInPerson ? meeting.location : meeting.group;
     } else if (key === 'name' && meeting.slug) {
-      return <Link meeting={meeting} />;
+      const countdown =
+        now && getMeetingCountdownMessage(meeting, now, strings, false, true);
+
+      return (
+        <div>
+          <Link meeting={meeting} />
+
+          {countdown && (
+            <small className="tsml-countdown" css={tableCountdownCss}>
+              {countdown}
+            </small>
+          )}
+        </div>
+      );
     } else if (key === 'region' && meeting.regions) {
       return meeting.regions[meeting.regions.length - 1];
     } else if (key === 'time') {

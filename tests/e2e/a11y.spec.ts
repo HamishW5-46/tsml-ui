@@ -43,7 +43,7 @@ test.describe('accessibility', () => {
     await mockApi(page);
     await page.goto('/tests/e2e/fixture.html');
     await expect(
-      page.getByRole('cell', { name: 'Monday Morning Group', exact: true })
+      page.getByRole('link', { name: 'Monday Morning Group', exact: true })
     ).toBeVisible({ timeout: 15000 });
 
     const { violations } = await scan(page);
