@@ -13,10 +13,28 @@ const state = vi.hoisted(() => ({
     capabilities: {},
     indexes: {},
     meetings: {
-      exact: { latitude: 37.3, longitude: -121.8, name: 'Exact' },
-      far: { latitude: 38.3, longitude: -120.8, name: 'Far' },
-      'same-latitude': { latitude: 37.3, longitude: -121.81, name: 'Near' },
-      unknown: { name: 'Unknown' },
+      exact: {
+        latitude: 37.3,
+        longitude: -121.8,
+        name: 'Exact',
+        isActive: true,
+      },
+      far: {
+        latitude: 38.3,
+        longitude: -120.8,
+        name: 'Far',
+        isActive: true,
+      },
+      'same-latitude': {
+        latitude: 37.3,
+        longitude: -121.81,
+        name: 'Near',
+        isActive: true,
+      },
+      unknown: {
+        name: 'Unknown',
+        isActive: true,
+      },
     },
     slugs: ['exact', 'far', 'same-latitude', 'unknown'],
     waitingForData: false,
